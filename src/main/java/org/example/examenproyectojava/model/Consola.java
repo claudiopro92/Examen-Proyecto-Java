@@ -12,6 +12,7 @@ public abstract class Consola implements Garantisable {
     private int precioBase;
     private int mesesGarantia;
     private String estado;
+    private Cliente cliente;
 
     public Consola(int id, String codigoId, String condicion, int precioBase, int mesesGarantia, String estado) {
         this.id = id;
@@ -20,6 +21,7 @@ public abstract class Consola implements Garantisable {
         this.precioBase = precioBase;
         this.mesesGarantia = mesesGarantia;
         this.estado = estado;
+        this.cliente = cliente;
     }
     // cliente? se agrega aqui?
 
@@ -92,5 +94,13 @@ public abstract class Consola implements Garantisable {
             throw new IllegalArgumentException("Debe ingresar un estado.");
         }
         this.estado = estado;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
     }
 }
