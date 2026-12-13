@@ -3,6 +3,59 @@ package org.example.examenproyectojava.model;
 public class XboxSeriesX extends Consola {
 
 
+    private boolean incluyeGamePass;
+    private boolean incluyeCargadorBaterias;
 
+    public XboxSeriesX(int id, String codigoId, String condicion, int precioBase, int mesesGarantia, String estado, boolean incluyeGamePass, boolean incluyeCargadorBaterias) {
+        super(id, codigoId, condicion, precioBase, mesesGarantia, estado);
+        this.incluyeGamePass = incluyeGamePass;
+        this.incluyeCargadorBaterias = incluyeCargadorBaterias;
+    }
 
+    public boolean isIncluyeGamePass() {
+        return incluyeGamePass;
+    }
+
+    public void setIncluyeGamePass(boolean incluyeGamePass) {
+        this.incluyeGamePass = incluyeGamePass;
+    }
+
+    public boolean isIncluyeCargadorBaterias() {
+        return incluyeCargadorBaterias;
+    }
+
+    public void setIncluyeCargadorBaterias(boolean incluyeCargadorBaterias) {
+        this.incluyeCargadorBaterias = incluyeCargadorBaterias;
+    }
+
+    @Override
+    public int calcularPrecioFinal() {
+
+        double total = getPrecioBase();
+        if ("Usada".equalsIgnoreCase(getCondicion()) ) {
+            total = total * 0.75;
+        }
+        if (incluyeGamePass) {
+            total += 60000;
+        }
+        if (incluyeCargadorBaterias){
+            total += 20000;
+        }
+        return (int) Math.round(total);
+    }
+
+    @Override
+    public String getTipoConsola() {
+        return "Xbox Serie X";
+    }
+
+    @Override
+    public int calcularMesesGarantia() {
+        return getMesesGarantia();
+    }
+
+    @Override
+    public String obtenerDetalleGarantia() {
+        return "";
+    }
 }

@@ -43,7 +43,7 @@ public class PS5 extends Consola {
             total += 45000;
         }
 
-        return (int) total;
+        return (int) Math.round(total);
     }
 
     @Override
