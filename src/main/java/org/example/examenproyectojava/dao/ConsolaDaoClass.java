@@ -248,13 +248,38 @@ public class ConsolaDaoClass implements ConsolaDAO {
 
     @Override
     public void eliminar(int id) throws PersistenciaException {
-        String sql = "DELETE FROM consola WHERE id = ?";
-        try (Connection conn = ConexionBD.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, id);
-            ps.executeUpdate();
+        String sqlDelPs5 = "DELETE FROM ps5 WHERE id_consola = ?";
+        String sqlDelXbox = "DELETE FROM xbox_series_x WHERE id_consola = ?";
+        String sqlDelConsola = "DELETE FROM consola WHERE id = ?";
+
+        try (Connection conn = ConexionBD.getConnection()) {
+            conn.setAutoCommit(false);
+            try (PreparedStatement ps1 = conn.prepareStatement(sqlDelPs5);
+                 PreparedStatement ps2 = conn.prepareStatement(sqlDelXbox);
+                 PreparedStatement ps3 = conn.prepareStatement(sqlDelConsola)) {
+
+                ps1.setInt(1, id);
+                ps1.executeUpdate();
+
+                ps2.setInt(1, id);
+                ps2.executeUpdate();
+
+                ps3.setInt(1, id);
+                int filas = ps3.executeUpdate();
+                if (filas == 0) {
+                    conn.rollback();
+                    throw new PersistenciaException("No se encontró la consola en la base de datos para eliminar.");
+                }
+
+                conn.commit();
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            } finally {
+                conn.setAutoCommit(true);
+            }
         } catch (SQLException e) {
-            throw new PersistenciaException("Error al eliminar la consola: " + e.getMessage(), e);
+            throw new PersistenciaException("Error al eliminar la consola en Oracle Cloud: " + e.getMessage(), e);
         }
     }
 
