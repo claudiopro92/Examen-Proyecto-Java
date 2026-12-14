@@ -21,11 +21,11 @@ public abstract class Consola implements Garantisable {
         this.precioBase = precioBase;
         this.mesesGarantia = mesesGarantia;
         this.estado = estado;
-        this.cliente = cliente;
     }
-    // cliente? se agrega aqui?
+
 
     public abstract int calcularPrecioFinal();
+
     public abstract String getTipoConsola();
 
     public int getId() {
@@ -33,8 +33,8 @@ public abstract class Consola implements Garantisable {
     }
 
     public void setId(int id) {
-        if (id > 0 ){
-            throw  new IllegalArgumentException("Id invalido, mo puede ser igual o menor a 0.");
+        if (id <= 0) {
+            throw new IllegalArgumentException("Id invalido, no puede ser igual o menor a 0.");
         }
         this.id = id;
     }
@@ -43,11 +43,13 @@ public abstract class Consola implements Garantisable {
         return codigoId;
     }
 
-    public void setCodigoId(String codigoId) {
-        if (codigoId == null || !codigoId.trim().matches("^[A-Za-z]{2}//d{4}$"))
-            throw new IllegalArgumentException("El codigo debe contener 2 letras y cuatro digitos.");
-
-        this.codigoId = codigoId;
+    private void setCodigoId(String codigoId) {
+        if (codigoId == null || !codigoId.trim().matches("^[A-Za-z]{2}\\d{4}$")) {
+            throw new IllegalArgumentException("El código debe tener 2 letras y 4 dígitos (ej. GZ0013).");
+        }
+        if (this.codigoId == null) {
+            this.codigoId = codigoId.trim().toUpperCase();
+        }
     }
 
     public String getCondicion() {
@@ -55,11 +57,10 @@ public abstract class Consola implements Garantisable {
     }
 
     public void setCondicion(String condicion) {
-        if(!"Nueva".equalsIgnoreCase(condicion) && !"Usada".equalsIgnoreCase(condicion)) {
-            throw new IllegalArgumentException("La condicion debe ser nueva o usada.");
-
+        if (!"Nueva".equalsIgnoreCase(condicion) && !"Usada".equalsIgnoreCase(condicion)) {
+            throw new IllegalArgumentException("La condición debe ser 'Nueva' o 'Usada'.");
         }
-        this.condicion = condicion;
+        this.condicion = condicion.substring(0, 1).toUpperCase() + condicion.substring(1).toLowerCase();
     }
 
     public int getPrecioBase() {
@@ -67,8 +68,8 @@ public abstract class Consola implements Garantisable {
     }
 
     public void setPrecioBase(int precioBase) {
-        if (precioBase < 100000 || precioBase > 800000){
-            throw new IllegalArgumentException("La precio de base debe ser mayor a $100.000 y menor a $800.000.");
+        if (precioBase < 100000 || precioBase > 800000) {
+            throw new IllegalArgumentException("La precio de base debe estar entre $100.000 a $800.000.");
         }
         this.precioBase = precioBase;
     }
@@ -78,9 +79,8 @@ public abstract class Consola implements Garantisable {
     }
 
     public void setMesesGarantia(int mesesGarantia) {
-        if (mesesGarantia < 3 || mesesGarantia > 12){
-            // opciones de 3,6,9,12 meses en int?
-            throw new IllegalArgumentException("Debe elejir garantia de 3, 6, 9 o 12 meses.");
+        if (mesesGarantia != 3 && mesesGarantia != 6 && mesesGarantia != 9 && mesesGarantia != 12) {
+            throw new IllegalArgumentException("La garantía debe ser de 3, 6, 9 o 12 meses.");
         }
         this.mesesGarantia = mesesGarantia;
     }
@@ -90,8 +90,8 @@ public abstract class Consola implements Garantisable {
     }
 
     public void setEstado(String estado) {
-        if(ESTADO_RESERVADA.equalsIgnoreCase(estado) && ESTADO_PAGADA.equalsIgnoreCase(estado) &&  ESTADO_ENTREGADA.equalsIgnoreCase(estado)){
-            throw new IllegalArgumentException("Debe ingresar un estado.");
+        if (!ESTADO_RESERVADA.equalsIgnoreCase(estado) && !ESTADO_PAGADA.equalsIgnoreCase(estado) && !ESTADO_ENTREGADA.equalsIgnoreCase(estado)) {
+            throw new IllegalArgumentException("El estado debe ser Reservada, Pagada o Entregada.");
         }
         this.estado = estado;
     }

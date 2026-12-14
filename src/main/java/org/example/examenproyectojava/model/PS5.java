@@ -1,14 +1,14 @@
 package org.example.examenproyectojava.model;
 
-public class PS5 extends Consola {
+public class PS5 extends Consola{
 
     private int cantidadControles;
-    private boolean incluyeGtaIV;
+    private boolean incluyeGtaVI;
 
     public PS5(int id, String codigoId, String condicion, int precioBase, int mesesGarantia, String estado, int cantidadControles, boolean incluyeGtaIV) {
         super(id, codigoId, condicion, precioBase, mesesGarantia, estado);
         setCantidadControles(cantidadControles);
-        this.incluyeGtaIV = incluyeGtaIV;
+        this.incluyeGtaVI = incluyeGtaIV;
     }
 
     public int getCantidadControles() {
@@ -17,18 +17,19 @@ public class PS5 extends Consola {
 
     public void setCantidadControles(int cantidadControles) {
         if(cantidadControles != 1 && cantidadControles != 2) {
-            throw new IllegalArgumentException("El cantidad de controles puede ser de 1 o 2 unidades.");
+            throw new IllegalArgumentException("La cantidad de controles puede ser de 1 o 2 unidades.");
         }
         this.cantidadControles = cantidadControles;
     }
 
     public boolean isIncluyeGtaIV() {
-        return incluyeGtaIV;
+        return incluyeGtaVI;
     }
 
     public void setIncluyeGtaIV(boolean incluyeGtaIV) {
-        this.incluyeGtaIV = incluyeGtaIV;
+        this.incluyeGtaVI = incluyeGtaIV;
     }
+
 
     @Override
     public int calcularPrecioFinal() {
@@ -39,8 +40,8 @@ public class PS5 extends Consola {
         if (cantidadControles == 2) {
             total += 45000;
         }
-        if (incluyeGtaIV){
-            total += 45000;
+        if (incluyeGtaVI){
+            total += 55000;
         }
 
         return (int) Math.round(total);
@@ -58,6 +59,9 @@ public class PS5 extends Consola {
 
     @Override
     public String obtenerDetalleGarantia() {
-        return "";
+        String juego = incluyeGtaVI ? "incluye GTA VI" : "sin GTA VI";
+        return "PS5 (" + getCondicion() + ") - Garantía: " + calcularMesesGarantia()
+                + " meses | Accesorios: " + cantidadControles + " control(es), " + juego + ".";
     }
+
 }

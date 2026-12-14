@@ -15,7 +15,7 @@ public class Cliente {
 
     public void setRut(String rut) {
         //duda con el ingreso de rut
-        if(rut == null || !rut.trim().matches("^d{8}//[1-9K]{1}$")){
+        if(rut == null || !rut.trim().matches("^\\d{7,8}-[0-9K]$")){
         throw new IllegalArgumentException("ingrese un rut valido.");
         }
         this.rut = rut.trim().toUpperCase();

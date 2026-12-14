@@ -56,6 +56,8 @@ public class XboxSeriesX extends Consola {
 
     @Override
     public String obtenerDetalleGarantia() {
-        return "";
+        String gamePass = incluyeGamePass ? "con Game pass 12 mese" : "sin gamePass";
+        String cargador = incluyeCargadorBaterias ? "con Cargador Baterias" : "sin Cargador";
+        return "Xbox Serie X - " + gamePass + " - " + cargador + ".";
     }
 }
