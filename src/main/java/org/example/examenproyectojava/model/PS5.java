@@ -22,12 +22,12 @@ public class PS5 extends Consola{
         this.cantidadControles = cantidadControles;
     }
 
-    public boolean isIncluyeGtaIV() {
+    public boolean isIncluyeGtaVI() {
         return incluyeGtaVI;
     }
 
-    public void setIncluyeGtaIV(boolean incluyeGtaIV) {
-        this.incluyeGtaVI = incluyeGtaIV;
+    public void setIncluyeGtaVI(boolean incluyeGtaVI) {
+        this.incluyeGtaVI = incluyeGtaVI;
     }
 
 
