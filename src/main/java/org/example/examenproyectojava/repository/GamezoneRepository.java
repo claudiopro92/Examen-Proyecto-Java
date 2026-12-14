@@ -50,4 +50,5 @@ public class GamezoneRepository {
                 .filter(c -> c.getCliente() != null && c.getCliente().getRut().equalsIgnoreCase(rut.trim()))
                 .count();
     }
+    //
 }
