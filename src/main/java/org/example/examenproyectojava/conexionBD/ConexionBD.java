@@ -12,4 +12,6 @@ public class ConexionBD {
     private static final String ORACLE_CLOUD_CLAVE = "";
 
 
+    public static Connection getConnection() {
+    }
 }

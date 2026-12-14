@@ -5,7 +5,7 @@ public class PS5 extends Consola{
     private int cantidadControles;
     private boolean incluyeGtaVI;
 
-    public PS5(int id, String codigoId, String condicion, int precioBase, int mesesGarantia, String estado, int cantidadControles, boolean incluyeGtaIV) {
+    public PS5(int id, String codigoId, String condicion, int precioBase, int mesesGarantia, String estado, Cliente cliente, int cantidadControles, boolean incluyeGtaIV) {
         super(id, codigoId, condicion, precioBase, mesesGarantia, estado);
         setCantidadControles(cantidadControles);
         this.incluyeGtaVI = incluyeGtaIV;

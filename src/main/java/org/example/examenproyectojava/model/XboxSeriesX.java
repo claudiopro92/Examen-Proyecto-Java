@@ -6,7 +6,7 @@ public class XboxSeriesX extends Consola {
     private boolean incluyeGamePass;
     private boolean incluyeCargadorBaterias;
 
-    public XboxSeriesX(int id, String codigoId, String condicion, int precioBase, int mesesGarantia, String estado, boolean incluyeGamePass, boolean incluyeCargadorBaterias) {
+    public XboxSeriesX(int id, String codigoId, String condicion, int precioBase, int mesesGarantia, String estado, Cliente cliente, boolean incluyeGamePass, boolean incluyeCargadorBaterias) {
         super(id, codigoId, condicion, precioBase, mesesGarantia, estado);
         this.incluyeGamePass = incluyeGamePass;
         this.incluyeCargadorBaterias = incluyeCargadorBaterias;
