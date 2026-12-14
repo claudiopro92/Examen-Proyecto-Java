@@ -24,6 +24,7 @@ public class PS5 extends Consola{
 
     public boolean isIncluyeGtaVI() {
         return incluyeGtaVI;
+        //ESGTAVI, NO IV
     }
 
     public void setIncluyeGtaVI(boolean incluyeGtaVI) {
