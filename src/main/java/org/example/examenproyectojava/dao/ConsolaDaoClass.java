@@ -67,6 +67,8 @@ public class ConsolaDaoClass implements ConsolaDAO {
             conn = ConexionBD.getConnection();
             conn.setAutoCommit(false);
 
+
+
             // 1 paso = Verificar que el código único no exista
             String sqlCheckCodigo = "SELECT COUNT(*) FROM consola WHERE UPPER(codigo_id) = ?";
             try (PreparedStatement ps = conn.prepareStatement(sqlCheckCodigo)) {
@@ -286,6 +288,8 @@ public class ConsolaDaoClass implements ConsolaDAO {
             }
         }
     }
+
+
 }
 
 

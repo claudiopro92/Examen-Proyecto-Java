@@ -76,7 +76,7 @@
                     </rowConstraints>
                     <children>
                         <Label text="Tipo:" GridPane.columnIndex="1" />
-                        <Label fx:id="txtCodigo" text="Codigo:" GridPane.rowIndex="1" />
+                        <Label text="Codigo:" GridPane.rowIndex="1" />
                         <Label text="Condicion:" GridPane.rowIndex="2" />
                         <Label text="Precio Base ($):" GridPane.rowIndex="3" />
                         <Label text="Garantia (meses):" GridPane.rowIndex="4" />
