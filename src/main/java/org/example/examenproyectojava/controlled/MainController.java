@@ -318,6 +318,7 @@ public class MainController {
     }
 
     @FXML
+    //
     private void onEliminar() {
         Consola seleccionada = tblConsolas.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
