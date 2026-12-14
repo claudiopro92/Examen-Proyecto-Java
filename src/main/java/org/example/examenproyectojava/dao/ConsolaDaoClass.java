@@ -18,7 +18,7 @@ public class ConsolaDaoClass implements ConsolaDAO {
     @Override
     public List<Consola> obtenerTodas() throws PersistenciaException {
         List<Consola> lista = new ArrayList<>();
-        String sql = "SELECT c.id, c.codigo_id, c.tipo, c.condicion, c.precio_base, c.meses_garantia, c.estado, " +
+        String sql = "SELECT DISTINCT c.id, c.codigo_id, c.tipo, c.condicion, c.precio_base, c.meses_garantia, c.estado, " +
                 "cl.rut, cl.nombre, " +
                 "p.cantidad_controles, p.incluye_gta_vi, " +
                 "x.incluye_gamepass, x.incluye_cargador " +
@@ -40,7 +40,8 @@ public class ConsolaDaoClass implements ConsolaDAO {
                 int precioBase = rs.getInt("precio_base");
                 int mesesGarantia = rs.getInt("meses_garantia");
                 String estado = rs.getString("estado");
-                Cliente cliente = new Cliente(rs.getString("rut"), rs.getString("nombre")); // <-- AGREGA ESTA LÍNEA
+                Cliente cliente = new Cliente(rs.getString("rut"), rs.getString("nombre"));
+
                 if ("PS5".equalsIgnoreCase(tipo)) {
                     int controles = rs.getInt("cantidad_controles");
                     boolean gtaVi = rs.getInt("incluye_gta_vi") == 1;
@@ -53,17 +54,6 @@ public class ConsolaDaoClass implements ConsolaDAO {
                     XboxSeriesX xbox = new XboxSeriesX(id, codigoId, condicion, precioBase, mesesGarantia, estado, cliente, gamePass, cargador);
                     xbox.setCliente(cliente);
                     lista.add(xbox);
-                }
-
-
-                if ("PS5".equalsIgnoreCase(tipo)) {
-                    int controles = rs.getInt("cantidad_controles");
-                    boolean gtaVi = rs.getInt("incluye_gta_vi") == 1;
-                    lista.add(new PS5(id, codigoId, condicion, precioBase, mesesGarantia, estado, cliente, controles, gtaVi));
-                } else if (tipo != null && tipo.toUpperCase().startsWith("XBOX")) {
-                    boolean gamePass = rs.getInt("incluye_gamepass") == 1;
-                    boolean cargador = rs.getInt("incluye_cargador") == 1;
-                    lista.add(new XboxSeriesX(id, codigoId, condicion, precioBase, mesesGarantia, estado, cliente, gamePass, cargador));
                 }
             }
         } catch (SQLException e) {
@@ -258,13 +248,38 @@ public class ConsolaDaoClass implements ConsolaDAO {
 
     @Override
     public void eliminar(int id) throws PersistenciaException {
-        String sql = "DELETE FROM consola WHERE id = ?";
-        try (Connection conn = ConexionBD.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, id);
-            ps.executeUpdate();
+        String sqlDelPs5 = "DELETE FROM ps5 WHERE id_consola = ?";
+        String sqlDelXbox = "DELETE FROM xbox_series_x WHERE id_consola = ?";
+        String sqlDelConsola = "DELETE FROM consola WHERE id = ?";
+
+        try (Connection conn = ConexionBD.getConnection()) {
+            conn.setAutoCommit(false);
+            try (PreparedStatement ps1 = conn.prepareStatement(sqlDelPs5);
+                 PreparedStatement ps2 = conn.prepareStatement(sqlDelXbox);
+                 PreparedStatement ps3 = conn.prepareStatement(sqlDelConsola)) {
+
+                ps1.setInt(1, id);
+                ps1.executeUpdate();
+
+                ps2.setInt(1, id);
+                ps2.executeUpdate();
+
+                ps3.setInt(1, id);
+                int filas = ps3.executeUpdate();
+                if (filas == 0) {
+                    conn.rollback();
+                    throw new PersistenciaException("No se encontró la consola en la base de datos para eliminar.");
+                }
+
+                conn.commit();
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            } finally {
+                conn.setAutoCommit(true);
+            }
         } catch (SQLException e) {
-            throw new PersistenciaException("Error al eliminar la consola: " + e.getMessage(), e);
+            throw new PersistenciaException("Error al eliminar la consola en Oracle Cloud: " + e.getMessage(), e);
         }
     }
 

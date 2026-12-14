@@ -17,6 +17,7 @@ import org.example.examenproyectojava.repository.GamezoneRepository;
 import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 
 public class MainController {
 
@@ -272,10 +273,10 @@ public class MainController {
 
     private void cargarDatosTabla() {
         try {
-            List<Consola> todas = repository.listarConsolas();
-            listaConsolas.setAll(todas);
+            listaConsolas.clear();
+            listaConsolas.addAll(repository.listarConsolas());
         } catch (PersistenciaException e) {
-            mostrarError("Error de conexión con Oracle Cloud: " + e.getMessage());
+            mostrarError("Error al cargar datos: " + e.getMessage());
         }
     }
 
@@ -315,6 +316,33 @@ public class MainController {
             chkCargador.setSelected(x.isIncluyeCargadorBaterias());
         }
     }
-    
+
+    @FXML
+    //
+    private void onEliminar() {
+        Consola seleccionada = tblConsolas.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarError("Seleccione una consola de la tabla para eliminarla.");
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText("¿Eliminar la consola " + seleccionada.getCodigoId() + "?");
+        confirmacion.setContentText("Cliente: " + seleccionada.getCliente().getNombre() +
+                " (" + seleccionada.getCliente().getRut() + ")\nEsta acción no se puede deshacer.");
+
+        Optional<ButtonType> resultado = confirmacion.showAndWait();
+        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            try {
+                repository.eliminarConsola(seleccionada.getId());
+                cargarDatosTabla();
+                limpiarCampos();
+                mostrarInfo("Consola " + seleccionada.getCodigoId() + " eliminada correctamente.");
+            } catch (PersistenciaException e) {
+                mostrarError(e.getMessage());
+            }
+        }
+    }
 
 }
