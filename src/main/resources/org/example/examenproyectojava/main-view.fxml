@@ -17,36 +17,34 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="655.0" minWidth="1000.0" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.examenproyectojava.controlled.MainController">
+<BorderPane minHeight="690.0" minWidth="1020.0" prefHeight="690.0" prefWidth="1020.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.examenproyectojava.controlled.MainController">
     <top>
-        <VBox prefHeight="83.0" prefWidth="220.0" BorderPane.alignment="CENTER">
+        <VBox prefHeight="75.0" BorderPane.alignment="CENTER">
             <children>
-                <Label prefHeight="94.0" prefWidth="234.0" text="GameZone">
+                <Label text="GameZone">
                     <font>
                         <Font name="System Bold" size="24.0" />
                     </font>
                 </Label>
-                <HBox prefHeight="100.0" prefWidth="200.0" />
-                <HBox prefHeight="100.0" prefWidth="200.0" />
-                <Label prefHeight="27.0" prefWidth="592.0" text="Reserva de consolas PS5 y Xbox Serie X       Consolas registradas">
+                <Label text="Reserva de consolas PS5 y Xbox Series X       |       Consolas registradas">
                     <font>
-                        <Font size="18.0" />
+                        <Font size="16.0" />
                     </font>
                 </Label>
             </children>
             <padding>
-                <Insets bottom="10.0" left="20.0" right="20.0" top="15.0" />
+                <Insets bottom="10.0" left="20.0" right="20.0" top="12.0" />
             </padding>
         </VBox>
     </top>
     <left>
-        <VBox minWidth="0.0" prefHeight="558.0" prefWidth="360.0" spacing="20.0" BorderPane.alignment="CENTER">
+        <VBox prefWidth="365.0" spacing="12.0" BorderPane.alignment="CENTER">
             <children>
-                <Label prefHeight="32.0" prefWidth="204.0" text="    Datos del cliente:" />
-                <GridPane hgap="10.0" prefHeight="47.0" prefWidth="365.0" vgap="8.0">
+                <Label text="Datos del cliente:" style="-fx-font-weight: bold;" />
+                <GridPane hgap="10.0" vgap="8.0">
                     <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="173.60000610351562" minWidth="10.0" prefWidth="96.80001831054688" />
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="263.1999816894531" minWidth="10.0" prefWidth="263.1999816894531" />
+                        <ColumnConstraints hgrow="SOMETIMES" prefWidth="105.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" prefWidth="240.0" />
                     </columnConstraints>
                     <rowConstraints>
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -54,126 +52,115 @@
                     </rowConstraints>
                     <children>
                         <Label text="Rut:" />
-                        <Label GridPane.rowIndex="1" />
-                        <TextField fx:id="txtRut" prefHeight="35.0" prefWidth="220.0" GridPane.columnIndex="1" />
-                        <TextField fx:id="txtNombre" prefHeight="220.0" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Nombre:" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtRut" promptText="Ej: 12345678-9" GridPane.columnIndex="1" />
+                        <TextField fx:id="txtNombre" promptText="Ej: Darian Silva" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                     </children>
                 </GridPane>
-                <Separator prefWidth="200.0" />
-                <Label prefHeight="18.0" prefWidth="144.0" text="Datos de consola:" />
-                <GridPane prefHeight="178.0" prefWidth="220.0">
+                <Separator />
+                <Label text="Datos de consola:" style="-fx-font-weight: bold;" />
+                <GridPane hgap="10.0" vgap="6.0">
                     <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="175.20001220703125" minWidth="10.0" prefWidth="108.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="276.79998779296875" minWidth="10.0" prefWidth="252.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" prefWidth="115.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" prefWidth="230.0" />
                     </columnConstraints>
                     <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="28.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="28.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="28.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="28.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="28.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="28.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                     <children>
-                        <Label text="Tipo:" GridPane.columnIndex="1" />
+                        <Label text="Tipo:" />
                         <Label text="Codigo:" GridPane.rowIndex="1" />
                         <Label text="Condicion:" GridPane.rowIndex="2" />
                         <Label text="Precio Base ($):" GridPane.rowIndex="3" />
                         <Label text="Garantia (meses):" GridPane.rowIndex="4" />
                         <Label text="Estado:" GridPane.rowIndex="5" />
                         <ComboBox fx:id="cmbTipo" onAction="#onTipoChanged" prefWidth="220.0" GridPane.columnIndex="1" />
+                        <TextField fx:id="txtCodigo" promptText="Ej: GZ0013" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                         <ComboBox fx:id="cmbCondicion" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtPrecioBase" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                         <ComboBox fx:id="cmbGarantia" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                         <ComboBox fx:id="cmbEstado" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                        <TextField fx:id="txtCodigo" prefHeight="220.0" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <TextField fx:id="txtPrecioBase" prefHeight="28.0" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                        <Label text="Tipo:" />
                     </children>
                 </GridPane>
-                <VBox prefHeight="286.0" prefWidth="340.0">
+                <VBox spacing="6.0">
                     <children>
-                        <GridPane>
+                        <Label text="Opciones PS5" style="-fx-font-weight: bold;" />
+                        <GridPane fx:id="panelPs5" hgap="10.0">
                             <columnConstraints>
-                                <ColumnConstraints hgrow="SOMETIMES" maxWidth="237.60000610351562" minWidth="10.0" prefWidth="109.6" />
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="256.80000610351556" minWidth="10.0" prefWidth="251.19999999999996" />
+                                <ColumnConstraints hgrow="SOMETIMES" prefWidth="115.0" />
+                                <ColumnConstraints hgrow="SOMETIMES" prefWidth="230.0" />
                             </columnConstraints>
                             <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                <RowConstraints minHeight="10.0" prefHeight="28.0" vgrow="SOMETIMES" />
+                                <RowConstraints minHeight="10.0" prefHeight="28.0" vgrow="SOMETIMES" />
                             </rowConstraints>
                             <children>
-                                <Label text="Opciones ps5" />
-                                <Label text="controles:" GridPane.rowIndex="1" />
-                                <ComboBox fx:id="cmbControles" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                <Label text="Controles:" />
+                                <ComboBox fx:id="cmbControles" prefWidth="220.0" GridPane.columnIndex="1" />
+                                <CheckBox fx:id="chkGta" mnemonicParsing="false" text="Incluye GTA VI (+$55.000)" GridPane.columnSpan="2" GridPane.rowIndex="1" />
                             </children>
                         </GridPane>
-                  <GridPane fx:id="panelPs5">
-                    <columnConstraints>
-                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                    </columnConstraints>
-                    <rowConstraints>
-                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                    </rowConstraints>
-                     <children>
-                        <CheckBox fx:id="chkGta" mnemonicParsing="false" text="Incluye GTA VI ($55.000)" />
-                     </children>
-                  </GridPane>
-                        <VBox prefHeight="38.0" prefWidth="340.0">
+                        <Label text="Opciones Xbox" style="-fx-font-weight: bold;" />
+                        <CheckBox fx:id="chkGamePass" mnemonicParsing="false" text="Game Pass 12 meses (+$60.000)" />
+                        <CheckBox fx:id="chkCargador" mnemonicParsing="false" text="Cargador de baterías (+$20.000)" />
+                        <HBox spacing="10.0">
                             <children>
-                                <Label text="Opciones xbox" />
-                                <CheckBox fx:id="chkGamePass" mnemonicParsing="false" text="Game Pass 12 meses (+ $60.000)" />
-                                <CheckBox fx:id="chkCargador" mnemonicParsing="false" text="Cargador de baterías (+ $20.000)" />
-                                <HBox prefHeight="100.0" prefWidth="200.0">
-                                    <children>
-                                        <HBox prefHeight="29.0" prefWidth="200.0" spacing="10.0">
-                                            <children>
-                                                <Label text="Precio final:" />
-                                                <Label text="\$0." />
-                                            </children>
-                                        </HBox>
-                                    </children>
-                                </HBox>
+                                <Label text="Precio final:" style="-fx-font-weight: bold;" />
+                                <Label fx:id="lblPrecioFinal" text="\$0" />
                             </children>
-                        </VBox>
-                        <Label prefHeight="32.0" prefWidth="220.0" text="Detalle de garantia " wrapText="true" />
-                        <HBox prefHeight="41.0" prefWidth="340.0">
+                        </HBox>
+                        <Label fx:id="lblDetalleGarantia" prefHeight="34.0" prefWidth="330.0" text="Detalle de garantía" wrapText="true" />
+                        <HBox spacing="10.0">
                             <children>
-                                <Button fx:id="btnCalcular" mnemonicParsing="false" onAction="#onCalcular" text="calcular" />
-                                <Button fx:id="btnReservar" mnemonicParsing="false" onAction="#onReservar" text="reservar" />
-                                <Button fx:id="btnLimpiar" mnemonicParsing="false" onAction="#onLimpiar" text="limpiar" />
+                                <Button fx:id="btnCalcular" mnemonicParsing="false" onAction="#onCalcular" text="Calcular" />
+                                <Button fx:id="btnReservar" mnemonicParsing="false" onAction="#onReservar" text="Reservar" />
+                                <Button fx:id="btnLimpiar" mnemonicParsing="false" onAction="#onLimpiar" text="Limpiar" />
                             </children>
                         </HBox>
                     </children>
                 </VBox>
-                <Separator prefWidth="200.0" />
             </children>
             <padding>
-                <Insets left="20.0" />
+                <Insets left="20.0" right="10.0" />
             </padding>
         </VBox>
     </left>
     <center>
-        <VBox BorderPane.alignment="CENTER">
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
             <children>
-                <TableView fx:id="tblConsolas" maxWidth="600.0" prefHeight="501.0" prefWidth="600.0" VBox.vgrow="NEVER">
+                <TableView fx:id="tblConsolas" prefHeight="500.0" prefWidth="610.0" VBox.vgrow="ALWAYS">
                     <columns>
-                        <TableColumn fx:id="colCodigo" prefWidth="95.20001220703125" text="codigo" />
-                        <TableColumn fx:id="colTipo" prefWidth="74.4000244140625" text="tipo" />
-                        <TableColumn fx:id="colCondicion" prefWidth="81.60003662109375" text="condicion" />
-                        <TableColumn fx:id="colCliente" prefWidth="82.4000244140625" text="cliente" />
-                        <TableColumn fx:id="colGarantia" prefWidth="96.7999267578125" text="garantia" />
-                        <TableColumn fx:id="colEstado" prefWidth="84.0" text="estado " />
-                        <TableColumn fx:id="colPrecio" prefWidth="86.39990234375" text="precio" />
+                        <TableColumn fx:id="colCodigo" prefWidth="80.0" text="Código" />
+                        <TableColumn fx:id="colTipo" prefWidth="95.0" text="Tipo" />
+                        <TableColumn fx:id="colCondicion" prefWidth="75.0" text="Condición" />
+                        <TableColumn fx:id="colCliente" prefWidth="135.0" text="Cliente" />
+                        <TableColumn fx:id="colGarantia" prefWidth="75.0" text="Garantía" />
+                        <TableColumn fx:id="colEstado" prefWidth="80.0" text="Estado" />
+                        <TableColumn fx:id="colPrecio" prefWidth="85.0" text="Precio" />
                     </columns>
                 </TableView>
-                <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0">
+                <HBox spacing="8.0">
                     <children>
                         <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" onAction="#onAvanzarEstado" text="Avanzar estado (Reservada → Pagada → Entregada)" />
                         <Button fx:id="btnVerDetalle" mnemonicParsing="false" onAction="#onVerDetalle" text="Ver detalle / garantía" />
                     </children>
                 </HBox>
             </children>
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="20.0" />
+            </padding>
         </VBox>
     </center>
+    <bottom>
+        <HBox style="-fx-background-color: #f1f5f9; -fx-border-color: #cbd5e1; -fx-padding: 10 20;">
+            <children>
+                <Label fx:id="lblMensaje" text="Listo." wrapText="true" style="-fx-font-weight: bold;" />
+            </children>
+        </HBox>
+    </bottom>
 </BorderPane>

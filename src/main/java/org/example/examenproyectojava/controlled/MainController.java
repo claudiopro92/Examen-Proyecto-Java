@@ -71,6 +71,10 @@ public class MainController {
         cargarDatosTabla();
     }
 
+
+
+
+
     private void configurarTabla() {
         colCodigo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getCodigoId()));
         colTipo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getTipoConsola()));

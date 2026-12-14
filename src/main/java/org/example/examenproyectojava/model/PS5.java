@@ -65,4 +65,5 @@ public class PS5 extends Consola{
                 + " meses | Accesorios: " + cantidadControles + " control(es), " + juego + ".";
     }
 
+
 }

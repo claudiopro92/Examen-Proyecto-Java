@@ -80,7 +80,7 @@ public class ConsolaDaoClass implements ConsolaDAO {
                 }
             }
 
-            // 2. Verificar límite de máximo 5 consolas por cliente (R2)
+            // 2 Paso Verificar límite de máximo 5 consolas por cliente (R2)
             String sqlCheckCliente = "SELECT COUNT(*) FROM consola WHERE rut_cliente = ?";
             try (PreparedStatement ps = conn.prepareStatement(sqlCheckCliente)) {
                 ps.setString(1, consola.getCliente().getRut());
@@ -91,7 +91,7 @@ public class ConsolaDaoClass implements ConsolaDAO {
                 }
             }
 
-            // 3. Verificar capacidad máxima de 10 PS5 y 10 XBOX no entregadas (R3)
+            // 3 Paso Verificar capacidad máxima de 10 PS5 y 10 XBOX no entregadas (R3)
             String tipoDb = (consola instanceof PS5) ? "PS5" : "XBOX";
             if (!Consola.ESTADO_ENTREGADA.equalsIgnoreCase(consola.getEstado())) {
                 String sqlCheckCapacidad = "SELECT COUNT(*) FROM consola WHERE tipo = ? AND estado <> ?";
@@ -106,7 +106,7 @@ public class ConsolaDaoClass implements ConsolaDAO {
                 }
             }
 
-            // 4 = Registrar o actualizar nombre del cliente
+            // 4 Paso
             String sqlMergeCliente = "MERGE INTO cliente c USING (SELECT ? AS rut, ? AS nombre FROM dual) src " +
                     "ON (c.rut = src.rut) " +
                     "WHEN MATCHED THEN UPDATE SET c.nombre = src.nombre " +
@@ -117,7 +117,7 @@ public class ConsolaDaoClass implements ConsolaDAO {
                 ps.executeUpdate();
             }
 
-            // 5 = Insertar en tabla padre Consola recuperando ID autogenerado de Oracle
+            // 5 Paso Insertar  en tabla padre Consola recuperando ID autogenerado de Oracle
             String sqlInsertConsola = "INSERT INTO consola (codigo_id, tipo, condicion, precio_base, meses_garantia, estado, rut_cliente) " +
                     "VALUES (?, ?, ?, ?, ?, ?, ?)";
             int idGenerado = 0;
@@ -139,7 +139,7 @@ public class ConsolaDaoClass implements ConsolaDAO {
                 }
             }
 
-            // 6 = Insertar en tabla hija correspondiente
+            // 6 Paso Insertar en tabla hija correspondiente
             if (consola instanceof PS5 p) {
                 String sqlPs5 = "INSERT INTO ps5 (id_consola, cantidad_controles, incluye_gta_vi) VALUES (?, ?, ?)";
                 try (PreparedStatement ps = conn.prepareStatement(sqlPs5)) {
