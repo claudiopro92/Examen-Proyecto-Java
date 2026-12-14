@@ -18,7 +18,7 @@ public class ConsolaDaoClass implements ConsolaDAO {
     @Override
     public List<Consola> obtenerTodas() throws PersistenciaException {
         List<Consola> lista = new ArrayList<>();
-        String sql = "SELECT c.id, c.codigo_id, c.tipo, c.condicion, c.precio_base, c.meses_garantia, c.estado, " +
+        String sql = "SELECT DISTINCT c.id, c.codigo_id, c.tipo, c.condicion, c.precio_base, c.meses_garantia, c.estado, " +
                 "cl.rut, cl.nombre, " +
                 "p.cantidad_controles, p.incluye_gta_vi, " +
                 "x.incluye_gamepass, x.incluye_cargador " +
@@ -40,7 +40,8 @@ public class ConsolaDaoClass implements ConsolaDAO {
                 int precioBase = rs.getInt("precio_base");
                 int mesesGarantia = rs.getInt("meses_garantia");
                 String estado = rs.getString("estado");
-                Cliente cliente = new Cliente(rs.getString("rut"), rs.getString("nombre")); // <-- AGREGA ESTA LÍNEA
+                Cliente cliente = new Cliente(rs.getString("rut"), rs.getString("nombre"));
+
                 if ("PS5".equalsIgnoreCase(tipo)) {
                     int controles = rs.getInt("cantidad_controles");
                     boolean gtaVi = rs.getInt("incluye_gta_vi") == 1;
@@ -53,17 +54,6 @@ public class ConsolaDaoClass implements ConsolaDAO {
                     XboxSeriesX xbox = new XboxSeriesX(id, codigoId, condicion, precioBase, mesesGarantia, estado, cliente, gamePass, cargador);
                     xbox.setCliente(cliente);
                     lista.add(xbox);
-                }
-
-
-                if ("PS5".equalsIgnoreCase(tipo)) {
-                    int controles = rs.getInt("cantidad_controles");
-                    boolean gtaVi = rs.getInt("incluye_gta_vi") == 1;
-                    lista.add(new PS5(id, codigoId, condicion, precioBase, mesesGarantia, estado, cliente, controles, gtaVi));
-                } else if (tipo != null && tipo.toUpperCase().startsWith("XBOX")) {
-                    boolean gamePass = rs.getInt("incluye_gamepass") == 1;
-                    boolean cargador = rs.getInt("incluye_cargador") == 1;
-                    lista.add(new XboxSeriesX(id, codigoId, condicion, precioBase, mesesGarantia, estado, cliente, gamePass, cargador));
                 }
             }
         } catch (SQLException e) {

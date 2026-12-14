@@ -272,10 +272,10 @@ public class MainController {
 
     private void cargarDatosTabla() {
         try {
-            List<Consola> todas = repository.listarConsolas();
-            listaConsolas.setAll(todas);
+            listaConsolas.clear();
+            listaConsolas.addAll(repository.listarConsolas());
         } catch (PersistenciaException e) {
-            mostrarError("Error de conexión con Oracle Cloud: " + e.getMessage());
+            mostrarError("Error al cargar datos: " + e.getMessage());
         }
     }
 
