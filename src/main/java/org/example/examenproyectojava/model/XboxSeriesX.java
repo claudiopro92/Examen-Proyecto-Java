@@ -1,8 +1,9 @@
 package org.example.examenproyectojava.model;
 
+//clase hija que hereda de consola e implementa
 public class XboxSeriesX extends Consola {
 
-
+    //atributos especificos de la clase.
     private boolean incluyeGamePass;
     private boolean incluyeCargadorBaterias;
 
@@ -53,6 +54,7 @@ public class XboxSeriesX extends Consola {
     public int calcularMesesGarantia() {
         return getMesesGarantia();
     }
+
 
     @Override
     public String obtenerDetalleGarantia() {

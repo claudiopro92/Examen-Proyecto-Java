@@ -1,6 +1,8 @@
 package org.example.examenproyectojava.model;
 
 public class Cliente {
+
+    //atributos del cliente.
     private String rut;
     private String nombre;
 
@@ -13,6 +15,8 @@ public class Cliente {
         return rut;
     }
 
+
+    //validacion de rut, sin puntos y con guion.
     public void setRut(String rut) {
         //duda con el ingreso de rut
         if(rut == null || !rut.trim().matches("^\\d{7,8}-[0-9K]$")){
@@ -31,7 +35,7 @@ public class Cliente {
         }
         this.nombre = nombre.trim();
     }
-
+    //define la representacion del texto del cliente.
     @Override
     public String toString() {
         return nombre + " ( " + rut + " ) ";

@@ -1,11 +1,14 @@
 package org.example.examenproyectojava.model;
 
+//clase abstracta implementada con la interfaz.
 public abstract class Consola implements Garantisable {
 
+    //constante para controlar los estados de reserva
     public static final String ESTADO_RESERVADA = "Reservada";
     public static final String ESTADO_PAGADA = "Pagada";
     public static final String ESTADO_ENTREGADA = "Entregada";
 
+    //atributos de uso comunes para todas las consolas.
     private int id;
     private String codigoId;
     private String condicion;
@@ -14,22 +17,24 @@ public abstract class Consola implements Garantisable {
     private String estado;
     private Cliente cliente;
 
+    //constructor principales para inicializar los atributos.
     public Consola(int id, String codigoId, String condicion, int precioBase, int mesesGarantia, String estado, Cliente cliente) {
-        // ... tus validaciones actuales ...
+
         this.id = id;
         this.codigoId = codigoId;
         this.condicion = condicion;
         this.precioBase = precioBase;
         this.mesesGarantia = mesesGarantia;
         this.estado = estado;
-        this.cliente = cliente; // <-- AGREGA ESTA LÍNEA AQUÍ
+        this.cliente = cliente;
     }
 
-
+    //metodos abstractos para las otras clases a definir su propiao calculo y tipo.
     public abstract int calcularPrecioFinal();
 
     public abstract String getTipoConsola();
 
+    //Getters y Setters con reglas de validacion.
     public int getId() {
         return id;
     }
