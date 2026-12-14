@@ -59,3 +59,26 @@ public class ConsolaDaoClass implements ConsolaDAO {
         return lista;
     }
 
+    @Override
+
+    public void insertar(Consola consola) throws PersistenciaException {
+        Connection conn = null;
+        try {
+            conn = ConexionBD.getConnection();
+            conn.setAutoCommit(false);
+
+            // 1 paso = Verificar que el código único no exista
+            String sqlCheckCodigo = "SELECT COUNT(*) FROM consola WHERE UPPER(codigo_id) = ?";
+            try (PreparedStatement ps = conn.prepareStatement(sqlCheckCodigo)) {
+                ps.setString(1, consola.getCodigoId());
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next() && rs.getInt(1) > 0) {
+                        throw new PersistenciaException("El código " + consola.getCodigoId() + " ya existe en el sistema.");
+                    }
+                }
+            }
+
+
+
+
+
