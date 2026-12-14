@@ -1,7 +1,6 @@
 package org.example.examenproyectojava.repository;
 
 import org.example.examenproyectojava.dao.ConsolaDaoClass;
-import org.example.examenproyectojava.dao.ConsolaDaoClass;
 import org.example.examenproyectojava.dao.PersistenciaException;
 import org.example.examenproyectojava.model.Consola;
 
@@ -12,7 +11,7 @@ public class GamezoneRepository {
     public static final int MAX_CONSOLAS_POR_CLIENTE = 5;
     private final ConsolaDaoClass consolaDao;
 
-    public GamezoneRepository() {
+    public GamezoneRepository(ConsolaDaoClass consolaDaoClass) {
         this.consolaDao = new ConsolaDaoClass();
     }
 
