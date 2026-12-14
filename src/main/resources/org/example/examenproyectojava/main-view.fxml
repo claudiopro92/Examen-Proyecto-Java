@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="655.0" minWidth="1000.0" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.examenproyectojava.Controlled.MainController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="655.0" minWidth="1000.0" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.examenproyectojava.controlled.MainController">
     <top>
         <VBox prefHeight="83.0" prefWidth="220.0" BorderPane.alignment="CENTER">
             <children>
@@ -54,7 +54,7 @@
                     </rowConstraints>
                     <children>
                         <Label text="Rut:" />
-                        <Label fx:id="txtNombre" text="Nombre:" GridPane.rowIndex="1" />
+                        <Label GridPane.rowIndex="1" />
                         <TextField fx:id="txtRut" prefHeight="35.0" prefWidth="220.0" GridPane.columnIndex="1" />
                         <TextField fx:id="txtNombre" prefHeight="220.0" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                     </children>
