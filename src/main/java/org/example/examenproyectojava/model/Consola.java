@@ -14,13 +14,15 @@ public abstract class Consola implements Garantisable {
     private String estado;
     private Cliente cliente;
 
-    public Consola(int id, String codigoId, String condicion, int precioBase, int mesesGarantia, String estado) {
+    public Consola(int id, String codigoId, String condicion, int precioBase, int mesesGarantia, String estado, Cliente cliente) {
+        // ... tus validaciones actuales ...
         this.id = id;
         this.codigoId = codigoId;
         this.condicion = condicion;
         this.precioBase = precioBase;
         this.mesesGarantia = mesesGarantia;
         this.estado = estado;
+        this.cliente = cliente; // <-- AGREGA ESTA LÍNEA AQUÍ
     }
 
 

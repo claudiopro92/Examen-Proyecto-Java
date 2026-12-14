@@ -148,6 +148,7 @@
                     <children>
                         <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" onAction="#onAvanzarEstado" text="Avanzar estado (Reservada → Pagada → Entregada)" />
                         <Button fx:id="btnVerDetalle" mnemonicParsing="false" onAction="#onVerDetalle" text="Ver detalle / garantía" />
+                        <Button fx:id="btnModificar" mnemonicParsing="false" onAction="#onModificar" text="Modificar Seleccionada" />
                     </children>
                 </HBox>
             </children>

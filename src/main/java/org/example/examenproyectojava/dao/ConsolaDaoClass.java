@@ -40,14 +40,27 @@ public class ConsolaDaoClass implements ConsolaDAO {
                 int precioBase = rs.getInt("precio_base");
                 int mesesGarantia = rs.getInt("meses_garantia");
                 String estado = rs.getString("estado");
+                Cliente cliente = new Cliente(rs.getString("rut"), rs.getString("nombre")); // <-- AGREGA ESTA LÍNEA
+                if ("PS5".equalsIgnoreCase(tipo)) {
+                    int controles = rs.getInt("cantidad_controles");
+                    boolean gtaVi = rs.getInt("incluye_gta_vi") == 1;
+                    PS5 ps5 = new PS5(id, codigoId, condicion, precioBase, mesesGarantia, estado, cliente, controles, gtaVi);
+                    ps5.setCliente(cliente);
+                    lista.add(ps5);
+                } else if (tipo != null && tipo.toUpperCase().startsWith("XBOX")) {
+                    boolean gamePass = rs.getInt("incluye_gamepass") == 1;
+                    boolean cargador = rs.getInt("incluye_cargador") == 1;
+                    XboxSeriesX xbox = new XboxSeriesX(id, codigoId, condicion, precioBase, mesesGarantia, estado, cliente, gamePass, cargador);
+                    xbox.setCliente(cliente);
+                    lista.add(xbox);
+                }
 
-                Cliente cliente = new Cliente(rs.getString("rut"), rs.getString("nombre"));
 
                 if ("PS5".equalsIgnoreCase(tipo)) {
                     int controles = rs.getInt("cantidad_controles");
                     boolean gtaVi = rs.getInt("incluye_gta_vi") == 1;
                     lista.add(new PS5(id, codigoId, condicion, precioBase, mesesGarantia, estado, cliente, controles, gtaVi));
-                } else if ("XBOX".equalsIgnoreCase(tipo)) {
+                } else if (tipo != null && tipo.toUpperCase().startsWith("XBOX")) {
                     boolean gamePass = rs.getInt("incluye_gamepass") == 1;
                     boolean cargador = rs.getInt("incluye_cargador") == 1;
                     lista.add(new XboxSeriesX(id, codigoId, condicion, precioBase, mesesGarantia, estado, cliente, gamePass, cargador));
